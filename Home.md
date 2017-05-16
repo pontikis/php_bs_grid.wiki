@@ -15,7 +15,7 @@ Simple, secure, easy to use.
 			'td_class' => 'my-class',
 			'select_sql' => 'columns1',
 			'sort_simple' => true,
-                        // optional 
+			// optional 
 			'sort_simple_default' => true,
 			'sort_simple_default_order' => 'ASC',
 		),
