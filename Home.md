@@ -91,7 +91,7 @@ $a_dg_params = array(
 ```
 
 
-## Columns - parameters
+## Columns - parameters ($a_columns)
 
 ```php
 $a_columns = array(
