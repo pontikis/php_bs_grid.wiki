@@ -4,12 +4,37 @@ php datagrid with jquery, jquery-ui and bootstrap frontend
 
 Simple, secure, easy to use.
 
+## php_bs_grid features
+
+Displays database data in table format.
+
+* Customizable columns
+* Pagination
+* Simple column sorting
+* Advanced sorting
+* Filters (text, lookup, date)
+* Export (Excel .xlsx)
+* Multilanguage
+* Prepared statements supported
+* Responsive design
+
 ## php_bs_grid files
 
 1. php_bs_grid.class.php (php class)
 2. jquery.php_bs_grid.js (jquery plugin) 
 3. constants.php (php constants to include)
 
+## php_bs_grid dependencies
+
+### back-end
+* tested with php 5.6
+* dacapo (database abstraction - MySQL, PostGreSQL) - https://github.com/pontikis/dacapo
+* PHPExcel is required for export https://github.com/PHPOffice/PHPExcel
+
+### front-end
+* jquery https://jquery.com/ (current version 3.1.1)
+* jquery-ui (only datepicker) http://jqueryui.com/ (current version 1.12.1)
+* bootstrap http://getbootstrap.com/ (current version 3.3.7)
 
 
 ## How to use php_bs_grid
@@ -30,75 +55,9 @@ $objPHPExcel = new PHPExcel();
 /*
  * php_bs_grid parameters ******************************************************
  */
-$a_columns = array(
-	'lastname' => array(
-		'header' => 'Last Name',
-		'display' => C_PHP_BS_GRID_COLUMNS_DEFAULT,
-		'th_class' => 'text-nowrap',
-		'td_class' => '',
-		'select_sql' => 'd.lastname',
-		'sort_simple' => true,
-	),
-	'firstname' => array(
-		'header' => 'First Name',
-		'display' => C_PHP_BS_GRID_COLUMNS_DEFAULT,
-		'th_class' => 'text-nowrap',
-		'td_class' => '',
-		'select_sql' => 'd.firstname',
-		'sort_simple' => true,
-	),
-	'gender' => array(
-		'header' => 'Gender',
-		'display' => C_PHP_BS_GRID_COLUMNS_DEFAULT,
-		'th_class' => '',
-		'td_class' => '',
-		'select_sql' => 'd.gender',
-		'sort_simple' => false,
-	),
-	'date_inserted' => array(
-		'header' => 'Date inserted',
-		'display' => C_PHP_BS_GRID_COLUMNS_MORE,
-		'th_class' => 'text-nowrap',
-		'td_class' => '',
-		'select_sql' => 'd.date_inserted',
-		'sort_simple' => true,
-	)
-);
-$a_advanced_sorting_options = array(
-	1 => array(
-		'text' => 'Please, select...',
-		'sql' => ''
-	),
-	2 => array(
-		'text' => 'lastname - firstname',
-		'sql' => 'ORDER BY lastname ASC, firstname ASC'
-	),
-	3 => array(
-		'text' => 'firstname - lastname',
-		'sql' => 'ORDER BY firstname ASC, lastname ASC'
-	)
-);
-$a_strings = array(
-	'columns_default' => 'Display more data',
-	'columns_more' => 'Display less data',
-	'addnew_record' => 'Add new record',
-	'advanced_sorting' => 'Advanced sorting',
-	'export_excel' => 'Export to Excel',
-	'first_page' => 'First page',
-	'previous_page' => 'Previous page',
-	'next_page' => 'Next page',
-	'last_page' => 'Last page',
-	'go_to_page' => 'Go to page',
-	'rows_per_page' => 'Rows per page',
-	'total_rows' => 'Total rows',
-	'Page' => 'Page',
-	'from' => 'from',
-	'rows' => 'rows',
-	'no_rows_returned' => 'No rows returned',
-	'criteria' => 'Criteria',
-	'apply_criteria' => 'Apply criteria',
-	'clear_criteria' => 'Clear criteria',
-);
+$a_columns = array(...);
+$a_strings = array(...);
+
 /*
  * INITIALIZE php_bs_grid ******************************************************
  */
@@ -126,177 +85,27 @@ $a_dg_params = array(
 	'dg_strings' => $a_strings
 );
 $dg = new php_bs_grid($ds, $objPHPExcel, $a_dg_params);
+
 /**
  * Define Criteria *************************************************************
  */
 // define operators
-$a_criteria_operators_lastname = array(
-	C_PHP_BS_GRID_CRITERIA_TEXT_IGNORE => 'Please select...',
-	C_PHP_BS_GRID_CRITERIA_TEXT_EQUAL => 'equal',
-	C_PHP_BS_GRID_CRITERIA_TEXT_STARTS_WITH => 'starts with',
-	C_PHP_BS_GRID_CRITERIA_TEXT_CONTAINS => 'contains'
-);
-$a_criteria_operators_firstname = array(
-	C_PHP_BS_GRID_CRITERIA_TEXT_IGNORE => 'Please select...',
-	C_PHP_BS_GRID_CRITERIA_TEXT_EQUAL => 'equal',
-	C_PHP_BS_GRID_CRITERIA_TEXT_STARTS_WITH => 'starts with',
-	C_PHP_BS_GRID_CRITERIA_TEXT_CONTAINS => 'contains'
-);
-$a_criteria_operators_gender = array(
-	C_PHP_BS_GRID_CRITERIA_LOOKUP_IGNORE => 'Please select...',
-	C_PHP_BS_GRID_CRITERIA_LOOKUP_EQUAL => 'to be',
-	C_PHP_BS_GRID_CRITERIA_LOOKUP_IS_NULL => 'not given'
-);
-$a_criteria_operators_date_start = array(
-	C_PHP_BS_GRID_CRITERIA_DATE_IGNORE => 'Please select...',
-	C_PHP_BS_GRID_CRITERIA_DATE_EQUAL => 'equal',
-	C_PHP_BS_GRID_CRITERIA_DATE_GREATER_THAN_OR_EQUAL_TO => 'greater than or equal to'
-);
-$a_criteria_operators_date_end = array(
-	C_PHP_BS_GRID_CRITERIA_DATE_IGNORE => 'Please select...',
-	C_PHP_BS_GRID_CRITERIA_DATE_LESS_THAN_OR_EQUAL_TO => 'less than or equal to'
-);
+
 /**
  * get POST vars for CRITERIA ...
  */
-$criteria_operator_lastname = C_PHP_BS_GRID_CRITERIA_TEXT_IGNORE;
-if(isset($_POST['criteria_operator_lastname'])) {
-	$criteria_lastname = $_POST['criteria_operator_lastname'];
-}
-$criteria_lastname = null;
-if($criteria_operator_lastname != C_PHP_BS_GRID_CRITERIA_TEXT_IGNORE) {
-	if(isset($_POST['criteria_lastname'])) {
-		$criteria_lastname = htmlspecialchars($_POST['criteria_lastname']);
-	}
-}
-// and so on ...
+
 // criteria html params
-$a_criteria_params_html_lastname = array(
-	'wrapper_div_class' => 'form-group form-inline',
-	'label' => 'Lastname',
-	'label_id' => '',
-	'label_class' => '',
-	'dropdown_id' => 'criteria_operator_lastname',
-	'dropdown_name' => 'criteria_operator_lastname',
-	'dropdown_class' => 'form-control',
-	'dropdown_options' => $a_criteria_operators_lastname,
-	'dropdown_value' => $criteria_operator_lastname,
-	'input_id' => 'criteria_lastname',
-	'input_name' => 'criteria_lastname',
-	'input_class' => 'form-control',
-	'maxlength' => 100,
-	'autocomplete' => true,
-	'input_value' => $criteria_lastname,
-);
-$a_criteria_params_html_firstname = array(
-	'wrapper_div_class' => 'form-group form-inline',
-	'label' => 'Firstname',
-	'label_id' => '',
-	'label_class' => '',
-	'dropdown_id' => 'criteria_operator_firstname',
-	'dropdown_name' => 'criteria_operator_firstname',
-	'dropdown_class' => 'form-control',
-	'dropdown_options' => $a_criteria_operators_firstname,
-	'dropdown_value' => $criteria_operator_firstname,
-	'input_id' => 'criteria_firstname',
-	'input_name' => 'criteria_firstname',
-	'input_class' => 'form-control',
-	'maxlength' => 100,
-	'autocomplete' => true,
-	'input_value' => $criteria_firstname,
-);
-$a_criteria_params_html_gender = array(
-	'wrapper_div_class' => 'form-group form-inline',
-	'label' => 'Gender',
-	'label_id' => '',
-	'label_class' => '',
-	'dropdown_id' => 'criteria_operator_gender',
-	'dropdown_name' => 'criteria_operator_gender',
-	'dropdown_class' => 'form-control',
-	'dropdown_options' => $a_criteria_operators_gender,
-	'dropdown_value' => $criteria_operator_gender,
-	'dropdown_lookup_id' => 'criteria_gender',
-	'dropdown_lookup_name' => 'criteria_gender',
-	'dropdown_lookup_class' => 'form-control',
-	'dropdown_lookup_options' => $genders,
-	'dropdown_lookup_value' => $criteria_gender,
-);
-$a_criteria_params_html_date_start = array(
-	'wrapper_div_class' => 'form-group form-inline',
-	'label' => 'Date start',
-	'label_id' => '',
-	'label_class' => '',
-	'dropdown_id' => 'criteria_operator_date_start',
-	'dropdown_name' => 'criteria_operator_date_start',
-	'dropdown_class' => 'form-control',
-	'dropdown_options' => $a_criteria_operators_date_start,
-	'dropdown_value' => $criteria_operator_date_start,
-	'input_id' => 'criteria_date_start',
-	'input_name' => 'criteria_date_start',
-	'input_class' => 'form-control',
-	'maxlength' => 100,
-	'autocomplete' => true,
-	'input_value' => $criteria_date_start,
-);
-$a_criteria_params_html_date_end = array(
-	'wrapper_div_class' => 'form-group form-inline',
-	'label' => 'Date end',
-	'label_id' => 'criteria_date_end_label',
-	'label_class' => '',
-	'dropdown_id' => 'criteria_operator_date_end',
-	'dropdown_name' => 'criteria_operator_date_end',
-	'dropdown_class' => 'form-control',
-	'dropdown_options' => $a_criteria_operators_date_end,
-	'dropdown_value' => $criteria_operator_date_end,
-	'input_id' => 'criteria_date_end',
-	'input_name' => 'criteria_date_end',
-	'input_class' => 'form-control',
-	'maxlength' => 100,
-	'autocomplete' => true,
-	'input_value' => $criteria_date_end,
-);
+$a_criteria_params_html_lastname = array(...);
+
 // criteria
-$a_criteria = array(
-	'lastname' => array(
-		'type' => 'text',
-		'sql_column' => 'd.lastname',
-		'sql_comparison_operator' => $criteria_operator_lastname,
-		'column_value' => ci_ai($criteria_lastname),
-		'params_html' => $a_criteria_params_html_lastname
-	),
-	'firstname' => array(
-		'type' => 'text',
-		'sql_column' => 'd.firstname',
-		'sql_comparison_operator' => $criteria_operator_firstname,
-		'column_value' => ci_ai($criteria_firstname),
-		'params_html' => $a_criteria_params_html_firstname
-	),
-	'gender' => array(
-		'type' => 'lookup',
-		'sql_column' => 'd.gender',
-		'sql_comparison_operator' => $criteria_operator_gender,
-		'column_value' => $criteria_gender,
-		'params_html' => $a_criteria_params_html_gender
-	),
-	'date_start' => array(
-		'type' => 'date_start',
-		'sql_column' => 'c.date_inserted',
-		'sql_comparison_operator' => $criteria_operator_date_start,
-		'column_value' => $criteria_date_start,
-		'params_html' => $a_criteria_params_html_date_start
-	),
-	'date_end' => array(
-		'type' => 'date_end',
-		'sql_column' => 'c.date_inserted',
-		'sql_comparison_operator' => $criteria_operator_date_end,
-		'column_value' => $criteria_date_end,
-		'params_html' => $a_criteria_params_html_date_end
-	)
-);
+$a_criteria = array(...);
+
 /**
  * Set criteria
  */
 $dg->setCriteria($a_criteria);
+
 /*
  * retrieve db data ************************************************************
  * This applies query criteria (WHERE SQL)
@@ -309,10 +118,12 @@ if($res === false) {
 	trigger_error($dg->getError(), E_USER_ERROR);
 }
 $db_data = $dg->getDbData();
+
 /*
  * custom format retrieve db data (OPTIONAL) ***********************************
  */
 $dg->setDbDataFormatted($db_data);
+
 /*
  * Excel export ****************************************************************
  */
