@@ -48,7 +48,7 @@ Displays database data in table format.
 ```php
 <?php
 /**
- * Example file for php_bs_grid v0.9.0
+ * Example file for php_bs_grid
  */
 require_once '/path/to/dacapo.class.php';
 require_once '/path/to/php_bs_grid.class.php';
@@ -97,19 +97,15 @@ $dg = new php_bs_grid($ds, $objPHPExcel, $a_dg_params);
  */
 // define operators
 
-/**
- * get POST vars for CRITERIA ...
- */
+// get POST vars for CRITERIA ...
 
 // criteria html params
 $a_criteria_params_html_lastname = array(...);
 
-// criteria
+// criteria array
 $a_criteria = array(...);
 
-/**
- * Set criteria
- */
+// set criteria
 $dg->setCriteria($a_criteria);
 
 /*
@@ -126,7 +122,7 @@ if($res === false) {
 $db_data = $dg->getDbData();
 
 /*
- * custom format retrieve db data (OPTIONAL) ***********************************
+ * custom format db data (OPTIONAL) ********************************************
  */
 $dg->setDbDataFormatted($db_data);
 
