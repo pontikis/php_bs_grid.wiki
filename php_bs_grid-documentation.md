@@ -8,21 +8,27 @@ Simple, secure, easy to use.
 
 Displays database data in table format.
 
+* Responsive design
 * Customizable columns
 * Pagination
 * Simple column sorting
 * Advanced sorting
 * Filters (text, lookup, date)
 * Export (Excel .xlsx)
-* Multilanguage
+* Multi-language
+* Databases supported: MySQL (or MariaDB), PostgreSQL
 * Prepared statements supported
-* Responsive design
+
 
 ## php_bs_grid files
 
-1. php_bs_grid.class.php (php class)
-2. jquery.php_bs_grid.js (jquery plugin) 
-3. constants.php (php constants to include)
+1. ``php_bs_grid.class.php`` (php class)
+2. ``jquery.php_bs_grid.js`` (jquery plugin) 
+3. ``constants.php`` (php constants to include)
+4. ``template.php`` main template
+5. ``template_criteria_example.php`` criteria template
+6. ``example.js`` page js file
+7. ``php_bs_grid.css`` main css file
 
 ## php_bs_grid dependencies
 
