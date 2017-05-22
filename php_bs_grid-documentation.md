@@ -50,6 +50,10 @@ Displays database data in table format.
 /**
  * Example file for php_bs_grid
  */
+
+// in case you want to save status in $_SESSION 
+session_start();
+
 require_once '/path/to/dacapo.class.php';
 require_once '/path/to/php_bs_grid.class.php';
 require_once '/path/to/php_bs_grid/constants.php';
