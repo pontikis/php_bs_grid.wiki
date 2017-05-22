@@ -265,5 +265,23 @@ $a_columns = array(
 ```
 
 
+## Criteria
 
+### PHP side
+
+
+
+### JS side
+
+Use $_SESSION to store criteria. Then make an ajax call to get them. Otherwise, define:
+
+#### text 
+
+#### number
+
+#### date (datetime included)
+
+#### autocomplete
+
+#### multiselect_checkbox
 
