@@ -275,13 +275,94 @@ $a_columns = array(
 
 Use $_SESSION to store criteria. Then make an ajax call to get them. Otherwise, define:
 
-#### text 
-
-#### number
-
-#### date (datetime included)
-
-#### autocomplete
-
-#### multiselect_checkbox
-
+```js
+criteria1: {
+    'description': {
+        type: "text",
+        params_html: {
+            label_id: "foo",
+            dropdown_id: "foo",
+            input_id: "foo",
+            msg_missing_operator: "foo",
+            msg_missing_value: "foo",
+            minchars: 2,
+            msg_minchars: "foo"
+        }
+    },
+    'customers_id': {
+        type: "autocomplete",
+        params_html: {
+            filter_id: "foo",
+            autocomplete_id: "foo",
+            autocomplete_params: {
+                source: "/url/to/ajax_autocomplete.php",
+                minLength: 2,
+                delay: 500
+            }
+        }
+    },
+    'status': {
+        type: "multiselect_checkbox",
+        params_html: {
+            items: [
+                {
+                    input_id: "foo1",
+                    default_checked_status: true
+                },
+                {
+                    input_id: "foo2",
+                    default_checked_status: true
+                },
+                {
+                    input_id: "foo3",
+                    default_checked_status: true
+                },
+                {
+                    input_id: "foo4",
+                    default_checked_status: true
+                }
+            ],
+            msg_all_deselected: "foo"
+        }
+    },
+    'date_inserted_from': {
+        type: "date_start",
+        params_html: {
+            label_id: null,
+            dropdown_id: "foo",
+            input_id: "foo",
+            associated_criteria_name: "foo",
+            msg_missing_operator: "foo",
+            msg_missing_value: "foo",
+            show_time: true,
+            datepicker_params: {
+                dateFormat: "d/m/yy",
+                changeMonth: true,
+                changeYear: true,
+                showButtonPanel: true,
+                timeFormat: "HH:mm",
+                stepMinute: 5
+            }
+        }
+    },
+    'date_inserted_until': {
+        type: "date_end",
+        params_html: {
+            label_id: "foo",
+            dropdown_id: "foo",
+            input_id: "foo",
+            msg_missing_operator: "foo",
+            msg_missing_value: "foo",
+            show_time: true,
+            datepicker_params: {
+                dateFormat: "d/m/yy",
+                changeMonth: true,
+                changeYear: true,
+                showButtonPanel: true,
+                timeFormat: "HH:mm",
+                stepMinute: 5
+            }
+        }
+    }
+}
+```
