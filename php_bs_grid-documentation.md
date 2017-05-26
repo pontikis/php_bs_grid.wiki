@@ -302,7 +302,11 @@ $a_columns = array(
 
 ### JS side
 
-Use $_SESSION to store criteria. Then make an ajax call to get them. Otherwise, define:
+Use $_SESSION to store criteria. Then make an ajax call to get them. 
+
+Another option to pass criteria to javascript is to serialize and post criteria array.
+
+Otherwise, define:
 
 ```js
 criteria1: {
