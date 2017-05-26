@@ -72,27 +72,52 @@ $a_strings = array(...);
  * INITIALIZE php_bs_grid ******************************************************
  */
 $a_dg_params = array(
-	'dg_columns' => $a_columns,
-	'dg_select_count_column' => 'c.id',
-	'dg_select_from_sql' => 'FROM contacts c ' .
-		'INNER JOIN  demographics d ON c.demographics_id = d.id',
-	'dg_show_columns_switcher' => true,
-	'dg_show_addnew_record' => true,
-	'dg_rows_per_page_options' => array(10, 20, 30, 50, 100),
-	'dg_columns_to_display_options' => array(C_PHP_BS_GRID_COLUMNS_DEFAULT, C_PHP_BS_GRID_COLUMNS_MORE),
-	'dg_columns_default_icon' => 'glyphicon glyphicon-resize-full',
-	'dg_columns_more_icon' => 'glyphicon glyphicon-resize-small',
-	'dg_col_sortable_class' => 'col-sortable',
-	'dg_sort_asc_indicator' => '<span class="glyphicon glyphicon-chevron-up" aria-hidden="true"></span> ',
-	'dg_sort_desc_indicator' => '<span class="glyphicon glyphicon-chevron-down" aria-hidden="true"></span> ',
-	'dg_advanced_sorting_options' => $a_advanced_sorting_options,
-	'dg_allow_export_excel' => true,
-	'dg_export_excel_options' => array(C_PHP_BS_GRID_EXPORT_EXCEL_NO, C_PHP_BS_GRID_EXPORT_EXCEL_YES),
-	'dg_export_excel_basename' => 'contacts',
-	'dg_main_template_path' => '/path/to/php_bs_grid/template.php',
-	'dg_criteria_template_path' => '/path/to/php_bs_grid/template_criteria.php',
-	'dg_form_action' => urlencode('/form/action.php'),
-	'dg_strings' => $a_strings
+	// general (4)
+	'dg_name' => foo,
+	'dg_use_session_to_save_status' => foo,
+	'dg_form_action' => foo,
+	'dg_strings' => foo,
+	
+	// sql (6)
+	'dg_columns' => foo,
+	'dg_select_count_column' => foo,
+	'dg_select_from_sql' => foo,
+	'dg_select_from_sql_more' => foo,
+	'dg_fixed_where' => foo,
+	'dg_fixed_bind_params' => foo,
+
+	// grid (21)
+	'dg_rows_per_page_options' => foo,
+	'dg_rows_per_page' => foo,
+
+	'dg_show_columns_switcher' => foo,
+	'dg_columns_to_display_options' => foo,
+	'dg_columns_to_display' => foo,
+	'dg_columns_default_icon' => foo,
+	'dg_columns_more_icon' => foo,
+
+	'dg_show_addnew_record' => foo,
+
+	'dg_col_sortable_class' => foo,
+	'dg_sort_asc_indicator' => foo,
+	'dg_sort_desc_indicator' => foo,
+	'dg_advanced_sorting_options' => foo,
+	'dg_sort_simple_field' => foo,
+	'dg_sort_simple_order' => foo,
+	'dg_sort_advanced' => foo,
+
+	'dg_page_num' => foo,
+
+	'dg_allow_export_excel' => foo,
+	'dg_export_excel_options' => foo,
+	'dg_export_excel_basename' => foo,
+	'dg_export_excel' => foo,
+
+	'dg_grid_template_path' => foo,
+
+	// criteria (2)
+	'dg_criteria' => foo,
+	'dg_criteria_template_path' => foo
 );
 $dg = new php_bs_grid($ds, $objPHPExcel, $a_dg_params);
 
