@@ -304,18 +304,20 @@ $a_columns = array(
 
 Use $_SESSION to store criteria. Then make an ajax call to get them. 
 
-Another option to pass criteria to javascript is to serialize and post criteria array.
+Another option to pass criteria to javascript is to post ``json_encode`` to criteria array.
 
 Otherwise, define:
 
 ```js
-criteria1: {
+criteria: {
     'description': {
         type: "text",
         params_html: {
             label_id: "foo",
             dropdown_id: "foo",
             input_id: "foo",
+            dropdown_value: "foo",
+            input_value: "foo",
             msg_missing_operator: "foo",
             msg_missing_value: "foo",
             minchars: 2,
@@ -327,6 +329,8 @@ criteria1: {
         params_html: {
             filter_id: "foo",
             autocomplete_id: "foo",
+            filter_value: "foo",
+            autocomplete_value: "foo",
             autocomplete_params: {
                 source: "/url/to/ajax_autocomplete.php",
                 minLength: 2,
@@ -337,21 +341,26 @@ criteria1: {
     'status': {
         type: "multiselect_checkbox",
         params_html: {
+            group_value: foo
             items: [
                 {
                     input_id: "foo1",
+                    input_value: "foo1",
                     default_checked_status: true
                 },
                 {
                     input_id: "foo2",
+                    input_value: "foo2",
                     default_checked_status: true
                 },
                 {
                     input_id: "foo3",
+                    input_value: "foo3",
                     default_checked_status: true
                 },
                 {
                     input_id: "foo4",
+                    input_value: "foo4",
                     default_checked_status: true
                 }
             ],
@@ -364,6 +373,8 @@ criteria1: {
             label_id: null,
             dropdown_id: "foo",
             input_id: "foo",
+            dropdown_value: "foo",
+            input_value: "foo",
             associated_criteria_name: "foo",
             msg_missing_operator: "foo",
             msg_missing_value: "foo",
@@ -384,6 +395,8 @@ criteria1: {
             label_id: "foo",
             dropdown_id: "foo",
             input_id: "foo",
+            dropdown_value: "foo",
+            input_value: "foo",
             msg_missing_operator: "foo",
             msg_missing_value: "foo",
             show_time: true,
