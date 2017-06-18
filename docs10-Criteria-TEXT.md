@@ -1,7 +1,5 @@
 # php_bs_grid parameters: Criteria - TEXT
 
-## text
-
 ```php
 // define operators
 $a_criteria_operators_description = array(
