@@ -1,6 +1,6 @@
 # php_bs_grid parameters: Criteria - NUMBER
 
-**NOT YET implemented...**
+**NOT yet implemented...**
 
 ```php
 // define operators
