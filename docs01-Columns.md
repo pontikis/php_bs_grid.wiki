@@ -1,137 +1,101 @@
 # php_bs_grid parameters: Columns
 
 ```php
-$a_columns = array(
-	'column1' => array(
-		'header' => 'Column Header',
+$a_dg_params['dg_columns'] = array(
+	'id' => array(
+		'header' => 'Code',
 		'display' => C_PHP_BS_GRID_COLUMNS_DEFAULT,
-		'th_class' => 'text-nowrap my-class',
-		'td_class' => 'my-class',
-		'select_sql' => 'columns1',
-		'sort_simple' => true,
-		// optional 
-		'sort_simple_default' => true,
-		'sort_simple_default_order' => 'ASC',
+		'th_class' => 'text-nowrap',
+		'td_class' => '',
+		'select_sql' => 't.id',
+		'sort_simple' => true
 	),
+	'task_type_id' => array(
+		'header' => 'Type',
+		'display' => C_PHP_BS_GRID_COLUMNS_DEFAULT,
+		'th_class' => 'text-nowrap',
+		'td_class' => '',
+		'select_sql' => 'task_type_id',
+		'sort_simple' => true,
+	),
+	'status_id' => array(
+		'header' => 'Status',
+		'display' => C_PHP_BS_GRID_COLUMNS_DEFAULT,
+		'th_class' => 'text-nowrap',
+		'td_class' => '',
+		'select_sql' => 'status_id',
+		'sort_simple' => true,
+	),
+	'description' => array(
+		'header' => 'Description',
+		'display' => C_PHP_BS_GRID_COLUMNS_DEFAULT,
+		'th_class' => 'text-nowrap',
+		'td_class' => '',
+		'select_sql' => 'description',
+		'sort_simple' => true,
+	),
+	'patients_id' => array(
+		'display' => C_PHP_BS_GRID_COLUMNS_MORE,
+		'select_sql' => 'patients_id',
+		'is_hidden' => true,
+	),
+	'patientfullname' => array(
+		'header' => 'Patient',
+		'display' => C_PHP_BS_GRID_COLUMNS_MORE,
+		'th_class' => 'text-nowrap',
+		'td_class' => '',
+		'select_sql' => 'CONCAT(d.lastname, \' \', d.firstname) as patientfullname',
+		'sort_simple' => true,
+	),
+	'physician_id' => array(
+		'header' => 'Physician',
+		'display' => C_PHP_BS_GRID_COLUMNS_DEFAULT,
+		'th_class' => 'text-nowrap',
+		'td_class' => '',
+		'select_sql' => 'physician_id',
+		'sort_simple' => false,
+	),
+	'date_start' => array(
+		'header' => 'To be started',
+		'display' => C_PHP_BS_GRID_COLUMNS_DEFAULT,
+		'th_class' => 'text-nowrap',
+		'td_class' => 'text-nowrap',
+		'select_sql' => 'date_start',
+		'sort_simple' => true,
+		'sort_simple_default' => true,
+		'sort_simple_default_order' => 'DESC'
+	),
+	'date_end' => array(
+		'header' => 'To be completed',
+		'display' => C_PHP_BS_GRID_COLUMNS_DEFAULT,
+		'th_class' => 'text-nowrap',
+		'td_class' => 'text-nowrap',
+		'select_sql' => 'date_end',
+		'sort_simple' => true,
+	),
+	'notes' => array(
+		'header' => 'Notes',
+		'display' => C_PHP_BS_GRID_COLUMNS_DEFAULT,
+		'th_class' => '',
+		'td_class' => '',
+		'select_sql' => 't.notes',
+		'sort_simple' => false,
+	),
+	'users_id' => array(
+		'header' => 'Inserted from',
+		'display' => C_PHP_BS_GRID_COLUMNS_MORE,
+		'th_class' => 'text-nowrap',
+		'td_class' => 'text-nowrap',
+		'select_sql' => 'users_id',
+		'sort_simple' => false,
+	),
+	'date_inserted' => array(
+		'header' => 'Inserted at',
+		'display' => C_PHP_BS_GRID_COLUMNS_MORE,
+		'th_class' => 'text-nowrap',
+		'td_class' => 'text-nowrap',
+		'select_sql' => 'date_inserted',
+		'sort_simple' => true,
+	)
 );
-```
-
-
-## Criteria
-
-### PHP side
-
-
-
-### JS side
-
-Use $_SESSION to store criteria. Then make an ajax call to get them. 
-
-Another option to pass criteria to javascript is to post ``json_encode`` to criteria array.
-
-Otherwise, define:
-
-```js
-criteria: {
-    'description': {
-        type: "text",
-        params_html: {
-            label_id: "foo",
-            dropdown_id: "foo",
-            input_id: "foo",
-            dropdown_value: "foo",
-            input_value: "foo",
-            msg_missing_operator: "foo",
-            msg_missing_value: "foo",
-            minchars: 2,
-            msg_minchars: "foo"
-        }
-    },
-    'customers_id': {
-        type: "autocomplete",
-        params_html: {
-            filter_id: "foo",
-            autocomplete_id: "foo",
-            filter_value: "foo",
-            autocomplete_value: "foo",
-            autocomplete_params: {
-                source: "/url/to/ajax_autocomplete.php",
-                minLength: 2,
-                delay: 500
-            }
-        }
-    },
-    'status': {
-        type: "multiselect_checkbox",
-        params_html: {
-            group_value: foo
-            items: [
-                {
-                    input_id: "foo1",
-                    input_value: "foo1",
-                    default_checked_status: true
-                },
-                {
-                    input_id: "foo2",
-                    input_value: "foo2",
-                    default_checked_status: true
-                },
-                {
-                    input_id: "foo3",
-                    input_value: "foo3",
-                    default_checked_status: true
-                },
-                {
-                    input_id: "foo4",
-                    input_value: "foo4",
-                    default_checked_status: true
-                }
-            ],
-            msg_all_deselected: "foo"
-        }
-    },
-    'date_inserted_from': {
-        type: "date_start",
-        params_html: {
-            label_id: null,
-            dropdown_id: "foo",
-            input_id: "foo",
-            dropdown_value: "foo",
-            input_value: "foo",
-            associated_criteria_name: "foo",
-            msg_missing_operator: "foo",
-            msg_missing_value: "foo",
-            show_time: true,
-            datepicker_params: {
-                dateFormat: "d/m/yy",
-                changeMonth: true,
-                changeYear: true,
-                showButtonPanel: true,
-                timeFormat: "HH:mm",
-                stepMinute: 5
-            }
-        }
-    },
-    'date_inserted_until': {
-        type: "date_end",
-        params_html: {
-            label_id: "foo",
-            dropdown_id: "foo",
-            input_id: "foo",
-            dropdown_value: "foo",
-            input_value: "foo",
-            msg_missing_operator: "foo",
-            msg_missing_value: "foo",
-            show_time: true,
-            datepicker_params: {
-                dateFormat: "d/m/yy",
-                changeMonth: true,
-                changeYear: true,
-                showButtonPanel: true,
-                timeFormat: "HH:mm",
-                stepMinute: 5
-            }
-        }
-    }
-}
 ```
