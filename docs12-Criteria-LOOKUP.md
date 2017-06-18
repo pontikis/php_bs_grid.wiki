@@ -12,7 +12,7 @@ $a_criteria_params_html_physician_id = array(
 	'wrapper_id' => 'criteria_physician_id_wrapper',
 	'wrapper_class' => 'form-group form-inline',
 
-	'label' => gettext('Appointment with physician'),
+	'label' => 'Appointment with physician',
 	'label_id' => '',
 	'label_class' => '',
 
