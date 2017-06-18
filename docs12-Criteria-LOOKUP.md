@@ -3,8 +3,8 @@
 ```php
 // define operators
 $a_criteria_operators_physician_id = array(
-	C_PHP_BS_GRID_CRITERIA_LOOKUP_IGNORE => gettext('Please select'),
-	C_PHP_BS_GRID_CRITERIA_LOOKUP_EQUAL => gettext('to be')
+	C_PHP_BS_GRID_CRITERIA_LOOKUP_IGNORE => 'Please select',
+	C_PHP_BS_GRID_CRITERIA_LOOKUP_EQUAL => 'to be'
 );
 
 // define html params
