@@ -1,4 +1,4 @@
-# Columns - parameters ($a_columns)
+# php_bs_grid parameters: Columns
 
 ```php
 $a_columns = array(
