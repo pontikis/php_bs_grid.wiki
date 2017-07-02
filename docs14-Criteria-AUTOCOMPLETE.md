@@ -1,6 +1,14 @@
 # php_bs_grid parameters: Criteria - AUTOCOMPLETE
 
 ```php
+// define operators
+$criteria_operator_patients_id = C_PHP_BS_GRID_CRITERIA_AUTOCOMPLETE_EQUAL;
+$criteria_isnull_checked_patients_id = '';
+if(isset($_POST['criteria_patients_id_isnull'])) {
+	$criteria_operator_patients_id = C_PHP_BS_GRID_CRITERIA_AUTOCOMPLETE_IS_NULL;
+	$criteria_isnull_checked_patients_id = ' checked';
+}
+
 // define html params
 $a_criteria_params_html_patients_id = array(
 	'wrapper_id' => 'criteria_patients_id_wrapper',
