@@ -47,7 +47,7 @@ $a_criteria_params_html_task_type = array(
 		)
 	),
 
-	'display_is_null_option' => C_PHP_BS_GRID_CRITERIA_MULTISELECT_CHECKBOX_DISPLAY_IS_NULL_NO,
+	'display_is_null_option' => C_PHP_BS_GRID_CRITERIA_MULTISELECT_CHECKBOX_DISPLAY_IS_NULL_YES,
 	'is_null_class' => 'checkbox',
 	'is_null_style' => '',
 	'is_null_label_id' => '',
